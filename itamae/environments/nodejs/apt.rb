@@ -3,7 +3,7 @@ nodesource_deb_repo = ::File.join(recipe_dir, 'files/etc/apt/sources.list.d/node
 nodejs_pin = ::File.join(recipe_dir, 'files/etc/apt/preferences.d/nodejs')
 nsolid_pin = ::File.join(recipe_dir, 'files/etc/apt/preferences.d/nsolid')
 nodesource_keyring = '/usr/share/keyrings/nodesource.gpg'
-nodejs_version = '26.13.1-1nodesource1'
+nodejs_version = '26.15.0-1nodesource1'
 
 execute "place #{nodesource_keyring}" do
   user 'root'

@@ -1,6 +1,6 @@
 recipe_dir = ::File.dirname(__FILE__)
 nodesource_yum_repo = ::File.join(recipe_dir, 'files/etc/yum.repos.d/nodesource-nodejs-v26.repo')
-nodejs_version = '26.13.1-1nodesource'
+nodejs_version = '26.15.0-1nodesource'
 
 execute 'place /etc/yum.repos.d/nodesource-nodejs.repo' do
   user 'root'
