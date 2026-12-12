@@ -12,9 +12,10 @@ platforms = [node[:platform]].map { |v| v.to_s }.reject { |v| v.empty? }
 debian = platforms.any? { |f| %w[debian ubuntu linuxmint].include?(f) }
 redhat = platforms.any? { |f| %w[redhat rhel centos fedora almalinux rocky].include?(f) }
 
-remote_target = !ENV['DOCKER'].to_s.empty? ||
-  (respond_to?(:runner) && runner.respond_to?(:backend) &&
-   runner.backend.class.name.to_s.end_with?('Docker'))
+# dad.rake sets DOCKER=1 for `itamae docker`, but this recipe still runs on the
+# host. Only the itamae docker backend means the target OS is remote.
+remote_target = respond_to?(:runner) && runner.respond_to?(:backend) &&
+  runner.backend.class.name.to_s.end_with?('Docker')
 
 if !debian && !redhat && !remote_target
   debian = ::File.exist?('/etc/debian_version')
