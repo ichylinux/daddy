@@ -1,18 +1,11 @@
 ja:
   git:
     install: Git をインストールします
-  god:
-    install: God をインストールします
-  jenkins:
-    install: Jenkinsをインストールします
-    plugins:
-      install: Jenkinsプラグインをインストールします
   letsencrypt:
     install: Let's Eencrypt の certbot をインストールします
   nginx:
     config:
       gitbucket: NginxにGitBucketのリバースプロキシを設定します
-      jenkins: NginxにJenkinsのリバースプロキシを設定します
       rails: NginxにRailsアプリを設定します
   obs_studio:
     install: OBS-Studioをインストールします
@@ -20,7 +13,5 @@ ja:
     install: sbt をインストールします
   trac:
     install: Tracをインストールします
-  unicorn:
-    install: アプリをUnicornサービスとしてインストールします
   vsftpd:
     install: vsftpd をインストールします

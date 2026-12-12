@@ -12,12 +12,6 @@ namespace :dad do
         run_itamae 'nginx/config/gitbucket'
       end
 
-      desc I18n.t('nginx.config.jenkins')
-      task :jenkins do
-        ENV['SERVER_NAME'] ||= ask('SERVER_NAME', :default => 'localhost', :required => true)
-        run_itamae 'nginx/config/jenkins'
-      end
-
       desc I18n.t('nginx.config.rails')
       task :rails do
         ENV['APP_NAME'] ||= app_name

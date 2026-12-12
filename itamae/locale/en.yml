@@ -7,10 +7,3 @@ en:
         after_install: |
           user %{user} is added to group docker.
           please restart os to reflect the change.
-      jenkins:
-        after_install: |
-          installation completed.
-          please access %{jenkins_url} and add first user.
-          use public key below for your git repository.
-          
-          %{public_key}

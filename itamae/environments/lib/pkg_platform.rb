@@ -1,25 +1,34 @@
 # Detects the package-manager platform of the machine being set up and exposes
 # it as node[:pkg_platform] (:debian or :redhat).
 #
-# node attributes are preferred because `itamae docker --ohai` reports the
-# target container platform, while the marker files are read on the host.
-# `mitamae local` does not populate platform_family, so node attributes are
-# not always available and the marker files are used as a fallback.
-families = [node[:platform_family], node[:platform]].map { |v| v.to_s }.reject { |v| v.empty? }
-debian = families.any? { |f| %w[debian ubuntu linuxmint].include?(f) }
-redhat = families.any? { |f| %w[redhat rhel centos fedora almalinux rocky].include?(f) }
+# node[:platform] is preferred because it reflects the distribution of the
+# target machine: under `itamae local` it comes from specinfra's
+# host_inventory, and under `itamae docker` it is detected by running commands
+# inside the container. This recipe, however, is evaluated on the host. The
+# marker files below therefore describe the host and are only used when the
+# target is local; `mitamae local` does not always populate node[:platform], so
+# the fallback stays for that case.
+platforms = [node[:platform]].map { |v| v.to_s }.reject { |v| v.empty? }
+debian = platforms.any? { |f| %w[debian ubuntu linuxmint].include?(f) }
+redhat = platforms.any? { |f| %w[redhat rhel centos fedora almalinux rocky].include?(f) }
 
-unless debian || redhat
+remote_target = !ENV['DOCKER'].to_s.empty? ||
+  (respond_to?(:runner) && runner.respond_to?(:backend) &&
+   runner.backend.class.name.to_s.end_with?('Docker'))
+
+if !debian && !redhat && !remote_target
   debian = ::File.exist?('/etc/debian_version')
   redhat = ::File.exist?('/etc/redhat-release')
 end
 
 node[:pkg_platform] = if debian && redhat
-  raise "Debian 系と Red Hat 系のプラットフォームが混在しています: #{families.join(', ')}"
+  raise "Debian 系と Red Hat 系のプラットフォームが混在しています: #{platforms.join(', ')}"
 elsif debian
   :debian
 elsif redhat
   :redhat
+elsif remote_target
+  raise "Docker の対象でパッケージ方式を判定できませんでした: #{platforms.join(', ')}"
 else
   raise 'サポートしていないプラットフォームです（Debian 系または Red Hat 系のみ対応）'
 end

@@ -1,18 +1,11 @@
 en:
   git:
     install: install Git with git-lfs extention
-  god:
-    install: install God
-  jenkins:
-    install: install Jenkins
-    plugins:
-      install: install Jenkins plugins
   letsencrypt:
     install: install Let's Eencrypt certbot
   nginx:
     config:
       gitbucket: setting GitBucket as reverse proxy
-      jenkins: setting Jenkins as reverse proxy
       rails: setting Passenger for rails app
   obs_studio:
     install: install OBS-Studio
@@ -20,7 +13,5 @@ en:
     install: install sbt
   trac:
     install: install Trac
-  unicorn:
-    install: install application as unicorn service
   vsftpd:
     install: install vsftpd

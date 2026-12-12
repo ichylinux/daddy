@@ -40,17 +40,9 @@ bundler_versions = case short_version
   else
     ['4.0.18']
   end
-ohai_version = case short_version
-  when '2.7'
-    '19.0.3'
-  else
-    '19.1.24'
-  end
-
 {
   'bundler' => bundler_versions,
-  'itamae' => '1.14.2',
-  'ohai' => ohai_version
+  'itamae' => '1.14.2'
 }.each do |name, versions|
   versions = Array(versions)
   versions.each do |version|

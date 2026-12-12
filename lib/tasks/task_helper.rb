@@ -129,7 +129,6 @@ end
 
 def self.run_itamae(*recipes)
   options = []
-  options << '--ohai'
   options << '--log-level=debug' if ENV['DEBUG']
 
   recipe_files = []

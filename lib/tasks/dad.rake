@@ -29,13 +29,13 @@ namespace :dad do
          if ENV['DOCKER']
           tag = "#{Daddy.config.application}-#{role}"
           if system("docker images | grep #{tag}")
-            fail unless system("#{env} bundle exec itamae docker --ohai --image #{tag} --tag #{tag} --log-level=#{log_level} #{role_file}")
+            fail unless system("#{env} bundle exec itamae docker --image #{tag} --tag #{tag} --log-level=#{log_level} #{role_file}")
           else
-            fail unless system("#{env} bundle exec itamae docker --ohai --image daddy-base --tag #{tag} --log-level=#{log_level} #{role_file}")
+            fail unless system("#{env} bundle exec itamae docker --image daddy-base --tag #{tag} --log-level=#{log_level} #{role_file}")
           end
         else
           Bundler.with_unbundled_env do
-            fail unless system("#{env} bundle exec itamae local --ohai --log-level=#{log_level} #{role_file}")
+            fail unless system("#{env} bundle exec itamae local --log-level=#{log_level} #{role_file}")
           end
         end
       end
